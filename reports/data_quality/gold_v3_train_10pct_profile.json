@@ -1,0 +1,234 @@
+{
+  "purpose": "Exploratory profiling: identify candidate data-quality problems, then verify against the full dataset",
+  "dataset": "data/gold/trips_features_v3",
+  "training_window": "2025-10-01 inclusive through 2026-06-01 exclusive",
+  "sample": "deterministic approx. 10%, pmod(xxhash64(pickup_datetime, PU, DO), 10000) < 1000",
+  "warning": "Flags are not grounds for automatic deletion. Taxi-zone centroid distance is not actual road distance.",
+  "summary": {
+    "rows": 3116231,
+    "min_duration_s": 60,
+    "max_duration_s": 10794,
+    "mean_duration_s": 1094.8575750642362,
+    "duration_percentiles_s": [
+      863,
+      2775,
+      4547
+    ],
+    "min_estimated_distance_km": 0.0,
+    "max_estimated_distance_km": 40.091776067449594,
+    "mean_estimated_distance_km": 4.0959676556999876,
+    "distance_percentiles_km": [
+      2.5415012097156846,
+      14.368453487452317,
+      20.857936959185853
+    ],
+    "zero_centroid_distances": 134658,
+    "missing_zone_references": 19966,
+    "zero_distance_over_30min": 10013,
+    "centroid_speed_over_120kmh": 232,
+    "centroid_distance_over_50km": 0,
+    "invalid_pickup_hour": 0,
+    "invalid_pickup_month": 0,
+    "invalid_rush_indicator": 0,
+    "duration_below_60s": 0,
+    "duration_above_10800s": 0
+  },
+  "by_distance_reference_missing": [
+    {
+      "distance_reference_missing": 0,
+      "rows": 3096265,
+      "mean_duration_s": 1089.4171496948743,
+      "mean_estimated_distance_km": 4.122380152761352
+    },
+    {
+      "distance_reference_missing": 1,
+      "rows": 19966,
+      "mean_duration_s": 1938.5417710107183,
+      "mean_estimated_distance_km": 0.0
+    }
+  ],
+  "by_pickup_hour": [
+    {
+      "pickup_hour": 0,
+      "rows": 95129,
+      "mean_duration_s": 924.526096143132
+    },
+    {
+      "pickup_hour": 1,
+      "rows": 62354,
+      "mean_duration_s": 864.7062898931905
+    },
+    {
+      "pickup_hour": 2,
+      "rows": 41145,
+      "mean_duration_s": 824.7618179608701
+    },
+    {
+      "pickup_hour": 3,
+      "rows": 29485,
+      "mean_duration_s": 835.2844158046464
+    },
+    {
+      "pickup_hour": 4,
+      "rows": 24315,
+      "mean_duration_s": 949.2140653917335
+    },
+    {
+      "pickup_hour": 5,
+      "rows": 26967,
+      "mean_duration_s": 1152.4994252234212
+    },
+    {
+      "pickup_hour": 6,
+      "rows": 52375,
+      "mean_duration_s": 1189.7211455847255
+    },
+    {
+      "pickup_hour": 7,
+      "rows": 94316,
+      "mean_duration_s": 1134.1030153950549
+    },
+    {
+      "pickup_hour": 8,
+      "rows": 123119,
+      "mean_duration_s": 1120.2455185633412
+    },
+    {
+      "pickup_hour": 9,
+      "rows": 130727,
+      "mean_duration_s": 1096.562569323858
+    },
+    {
+      "pickup_hour": 10,
+      "rows": 135124,
+      "mean_duration_s": 1108.6078416861549
+    },
+    {
+      "pickup_hour": 11,
+      "rows": 144143,
+      "mean_duration_s": 1148.3817250924428
+    },
+    {
+      "pickup_hour": 12,
+      "rows": 155427,
+      "mean_duration_s": 1154.652698694564
+    },
+    {
+      "pickup_hour": 13,
+      "rows": 161395,
+      "mean_duration_s": 1185.9490566622262
+    },
+    {
+      "pickup_hour": 14,
+      "rows": 174352,
+      "mean_duration_s": 1255.864372074883
+    },
+    {
+      "pickup_hour": 15,
+      "rows": 182186,
+      "mean_duration_s": 1279.9633835750278
+    },
+    {
+      "pickup_hour": 16,
+      "rows": 187464,
+      "mean_duration_s": 1278.915663807451
+    },
+    {
+      "pickup_hour": 17,
+      "rows": 209039,
+      "mean_duration_s": 1176.1834490214744
+    },
+    {
+      "pickup_hour": 18,
+      "rows": 220371,
+      "mean_duration_s": 1063.3910360256114
+    },
+    {
+      "pickup_hour": 19,
+      "rows": 195233,
+      "mean_duration_s": 1005.0810006505047
+    },
+    {
+      "pickup_hour": 20,
+      "rows": 179755,
+      "mean_duration_s": 977.0718422297016
+    },
+    {
+      "pickup_hour": 21,
+      "rows": 185551,
+      "mean_duration_s": 958.7123809626464
+    },
+    {
+      "pickup_hour": 22,
+      "rows": 171719,
+      "mean_duration_s": 977.6348161822513
+    },
+    {
+      "pickup_hour": 23,
+      "rows": 134540,
+      "mean_duration_s": 971.8162999851345
+    }
+  ],
+  "top_15_pickup_zones": [
+    {
+      "PULocationID": 237,
+      "count": 142403
+    },
+    {
+      "PULocationID": 236,
+      "count": 127782
+    },
+    {
+      "PULocationID": 161,
+      "count": 127642
+    },
+    {
+      "PULocationID": 132,
+      "count": 120106
+    },
+    {
+      "PULocationID": 186,
+      "count": 94584
+    },
+    {
+      "PULocationID": 162,
+      "count": 94424
+    },
+    {
+      "PULocationID": 142,
+      "count": 92156
+    },
+    {
+      "PULocationID": 230,
+      "count": 89145
+    },
+    {
+      "PULocationID": 79,
+      "count": 81649
+    },
+    {
+      "PULocationID": 234,
+      "count": 80867
+    },
+    {
+      "PULocationID": 239,
+      "count": 80749
+    },
+    {
+      "PULocationID": 170,
+      "count": 79974
+    },
+    {
+      "PULocationID": 138,
+      "count": 78487
+    },
+    {
+      "PULocationID": 163,
+      "count": 77300
+    },
+    {
+      "PULocationID": 68,
+      "count": 77225
+    }
+  ]
+}

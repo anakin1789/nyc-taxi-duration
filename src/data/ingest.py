@@ -35,7 +35,7 @@ df_nov = spark.read.parquet(
 print("Same schema:", df.schema == df_nov.schema)
 
 files = sorted(
-    Path("data/bronze").glob("yellow_tripdata_*.parquet")
+    Path("data/bronze").rglob("yellow_tripdata_*.parquet")
 )
 print("Number of files :", len(files))
 

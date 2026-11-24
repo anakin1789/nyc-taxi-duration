@@ -1,26 +1,16 @@
+# Generated historical references
+data/reference/historical_distance_2025_v4/
+data/reference/historical_distance_monthly_v4/
+data/reference/historical_duration_monthly_v4/
 
 # Python environment
 .venv/
 __pycache__/
 *.pyc
 
-# Large taxi datasets
-data/bronze/
-data/silver/
-data/gold/
-*.parquet
-
-# Environment variables and secrets
-.env
-.env.local
-
-# Logs and temporary files
+# Spark temporary files
+spark-warehouse/
 *.log
-*.tmp
 
-# IDE files
-.vscode/
-.idea/
-
-# Large archives
-*.zip
+# Secrets
+.env
