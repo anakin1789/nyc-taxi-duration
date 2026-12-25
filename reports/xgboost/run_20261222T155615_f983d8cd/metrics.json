@@ -1,0 +1,76 @@
+{
+  "experiment": "XGBoost V5 - ridge feature baseline",
+  "feature_configuration": "C - ROUTE WARMUP",
+  "train_rows": 2856399,
+  "train_sample_percent": 6.0,
+  "prediction_device": "cpu",
+  "validation_rows": 77452,
+  "expanded_dimensions": 570,
+  "xgboost_version": "3.4.1",
+  "numpy_version": "2.5.4",
+  "python_version": "3.14.0",
+  "parameters": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "device": "cuda",
+    "n_estimators": 1200,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "min_child_weight": 10,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "n_jobs": 2,
+    "random_state": 42,
+    "eval_metric": [
+      "mae",
+      "rmse"
+    ]
+  },
+  "early_stopping": {
+    "rounds": 100,
+    "metric": "validation RMSE",
+    "save_best": true
+  },
+  "best_iteration_zero_based": 1195,
+  "saved_boosting_rounds": 1196,
+  "scores": {
+    "train": {
+      "mae": 237.15199954353452,
+      "mse": 139269.26060187496,
+      "rmse": 373.18796952993404,
+      "r2": 0.7918142446903186
+    },
+    "validation": {
+      "mae": 259.74589376829323,
+      "mse": 167919.15578010227,
+      "rmse": 409.7793989210564,
+      "r2": 0.7613084272720692
+    }
+  },
+  "recorded_ridge_baseline": {
+    "train": {
+      "mae": 259.9968951138508,
+      "mse": 168195.56428282356,
+      "rmse": 410.11652524962165,
+      "r2": 0.7488902471974308
+    },
+    "validation": {
+      "mae": 269.83282007030425,
+      "mse": 191334.19908034257,
+      "rmse": 437.4176483411964,
+      "r2": 0.7280247111596205
+    }
+  },
+  "validation_xgboost_minus_ridge": {
+    "mae": -10.086926302011022,
+    "mse": -23415.0433002403,
+    "rmse": -27.638249420140028,
+    "r2": 0.033283716112448625
+  },
+  "baseline_note": "Historical ridge metrics used a 3% training sample (1,427,665 rows) and the same 77,452-row validation sample. Ridge is not retrained here. A larger training sample changes the data as well as the algorithm.",
+  "test_evaluated": false,
+  "script_sha256": "aaf08a0f0834ec8725166924b4059e293b517bfcc82bac8188be434d4c266f27",
+  "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T155615_f983d8cd\\xgboost_v5.json"
+}

@@ -1,0 +1,32 @@
+{
+  "base": {
+    "learning_rate": 0.08,
+    "boosting_type": "Plain",
+    "border_count": 254,
+    "max_ctr_complexity": 2,
+    "random_seed": 42,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "experiments": {
+    "mae_d8": {
+      "loss_function": "MAE",
+      "depth": 8
+    },
+    "rmse_d8": {
+      "loss_function": "RMSE",
+      "depth": 8
+    },
+    "rmse_d10": {
+      "loss_function": "RMSE",
+      "depth": 10
+    }
+  },
+  "checkpoints": [
+    1000,
+    2000,
+    3000
+  ],
+  "device": "gpu",
+  "source": "v6_cv_20261224T015127_a505f490"
+}

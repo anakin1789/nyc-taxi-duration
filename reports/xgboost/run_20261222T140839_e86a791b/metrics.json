@@ -1,0 +1,74 @@
+{
+  "experiment": "XGBoost V5 - ridge feature baseline",
+  "feature_configuration": "C - ROUTE WARMUP",
+  "train_rows": 1427665,
+  "validation_rows": 77452,
+  "expanded_dimensions": 566,
+  "xgboost_version": "3.4.1",
+  "numpy_version": "2.5.4",
+  "python_version": "3.14.0",
+  "parameters": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_estimators": 1200,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "min_child_weight": 10,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "n_jobs": 2,
+    "random_state": 42,
+    "eval_metric": [
+      "mae",
+      "rmse"
+    ]
+  },
+  "early_stopping": {
+    "rounds": 30,
+    "metric": "validation RMSE",
+    "save_best": true
+  },
+  "best_iteration_zero_based": 416,
+  "saved_boosting_rounds": 417,
+  "scores": {
+    "train": {
+      "mae": 238.27380023622075,
+      "mse": 139901.6046120427,
+      "rmse": 374.034229198402,
+      "r2": 0.7911320818678663
+    },
+    "validation": {
+      "mae": 259.5124704752715,
+      "mse": 168848.2155543419,
+      "rmse": 410.91144490551966,
+      "r2": 0.759987799273189
+    }
+  },
+  "recorded_ridge_baseline": {
+    "train": {
+      "mae": 259.9968951138508,
+      "mse": 168195.56428282356,
+      "rmse": 410.11652524962165,
+      "r2": 0.7488902471974308
+    },
+    "validation": {
+      "mae": 269.83282007030425,
+      "mse": 191334.19908034257,
+      "rmse": 437.4176483411964,
+      "r2": 0.7280247111596205
+    }
+  },
+  "validation_xgboost_minus_ridge": {
+    "mae": -10.320349595032724,
+    "mse": -22485.983526000666,
+    "rmse": -26.506203435676753,
+    "r2": 0.031963088113568516
+  },
+  "baseline_note": "Historical ridge metrics; ridge was not retrained by this script.",
+  "test_evaluated": false,
+  "script_sha256": "095ce92a92c0fcfa4898b1458081db21fce6ad41bd62c33793aff203ca5f7dc2",
+  "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T140839_e86a791b\\xgboost_v5.json"
+}

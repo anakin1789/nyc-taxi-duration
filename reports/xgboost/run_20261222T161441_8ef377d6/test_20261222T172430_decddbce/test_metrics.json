@@ -1,0 +1,88 @@
+{
+  "experiment": "Fixed XGBoost V5 grid winner - full chronological test",
+  "evaluated_at_utc": "2026-12-22T17:24:30.198507+00:00",
+  "trial": "trial_06",
+  "parameters": {
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.05,
+    "max_bin": 256,
+    "max_depth": 6,
+    "min_child_weight": 10,
+    "n_estimators": 2400,
+    "reg_lambda": 1.0,
+    "subsample": 1.0
+  },
+  "saved_boosting_rounds": 1593,
+  "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_06\\xgboost_v5.json",
+  "model_sha256": "1cb910caa66e429690b2cc007ca7effa1c0ee06225df841d8ef3e95d04cb8b04",
+  "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6",
+  "best_report": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\reports\\xgboost\\run_20261222T161441_8ef377d6\\best_model.json",
+  "expanded_dimensions": 570,
+  "train_rows": 2856399,
+  "validation_rows": 77452,
+  "selected_validation_scores": {
+    "mae": 259.6944022044437,
+    "mse": 166668.62320840568,
+    "rmse": 408.250686721291,
+    "r2": 0.7630860183092505
+  },
+  "test_period": "2026-08-01 inclusive through 2026-10-01 exclusive",
+  "reference_policy_2026": "frozen to 2026-01",
+  "prediction_device": "cpu",
+  "batch_size": 8192,
+  "test": {
+    "rows": 7047020,
+    "mae": 254.84323596600854,
+    "mse": 149589.30003899083,
+    "rmse": 386.76775982363216,
+    "r2": 0.755205812671049,
+    "bias_prediction_minus_actual": 26.609548723407514,
+    "within_60_seconds": 0.18181557594557698,
+    "within_300_seconds": 0.7162743968372447,
+    "negative_prediction_rate": 2.27046325964734e-06
+  },
+  "test_by_month": {
+    "2026-08": {
+      "rows": 3256148,
+      "mae": 248.07248487876504,
+      "mse": 135310.98885929873,
+      "rmse": 367.8464202072636,
+      "r2": 0.7470357003214068,
+      "bias_prediction_minus_actual": 79.9803001472122,
+      "within_60_seconds": 0.1796432471742685,
+      "within_300_seconds": 0.7192553901112603,
+      "negative_prediction_rate": 2.4568907801488137e-06
+    },
+    "2026-09": {
+      "rows": 3790872,
+      "mae": 260.6589342040988,
+      "mse": 161853.5744305118,
+      "rmse": 402.31029620246085,
+      "r2": 0.7592030107921518,
+      "bias_prediction_minus_actual": -19.232955456928515,
+      "within_60_seconds": 0.18368148542076862,
+      "within_300_seconds": 0.7137138895747469,
+      "negative_prediction_rate": 2.110332398456081e-06
+    }
+  },
+  "recorded_ridge_test": {
+    "mae": 261.6804248781287,
+    "mse": 160348.81673255184,
+    "rmse": 400.4357835315818,
+    "r2": 0.7375984895244976
+  },
+  "test_xgboost_minus_recorded_ridge": {
+    "mae": -6.837188912120155,
+    "mse": -10759.516693561018,
+    "rmse": -13.668023707949658,
+    "r2": 0.017607323146551446
+  },
+  "comparison_note": "Historical ridge scores on the same full test population. Ridge used a 3% training sample; this XGBoost run used 6%. The difference is not an isolated comparison of algorithms.",
+  "metrics_note": "Errors in seconds; targets cast to float32 as in training. Predictions are not clipped. Bias = prediction minus actual. Within-threshold metrics are fractions, using inclusive thresholds.",
+  "versions": {
+    "xgboost": "3.4.1",
+    "numpy": "2.5.4",
+    "spark": "4.3.0"
+  },
+  "retrained": false
+}

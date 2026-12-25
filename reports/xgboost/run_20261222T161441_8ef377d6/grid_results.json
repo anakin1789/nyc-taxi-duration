@@ -1,0 +1,134 @@
+[
+  {
+    "trial": "trial_06",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_bin": 256,
+      "max_depth": 6,
+      "min_child_weight": 10,
+      "n_estimators": 2400,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "best_round": 1593,
+    "validation": {
+      "mae": 259.6944022044437,
+      "mse": 166668.62320840568,
+      "rmse": 408.250686721291,
+      "r2": 0.7630860183092505
+    },
+    "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_06\\xgboost_v5.json",
+    "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6"
+  },
+  {
+    "trial": "trial_03",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.03,
+      "max_bin": 256,
+      "max_depth": 6,
+      "min_child_weight": 10,
+      "n_estimators": 2400,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "best_round": 2311,
+    "validation": {
+      "mae": 259.5935996018713,
+      "mse": 166768.11328766917,
+      "rmse": 408.37251779186755,
+      "r2": 0.7629445964245352
+    },
+    "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_03\\xgboost_v5.json",
+    "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6"
+  },
+  {
+    "trial": "trial_05",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_bin": 256,
+      "max_depth": 5,
+      "min_child_weight": 10,
+      "n_estimators": 2400,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "best_round": 2030,
+    "validation": {
+      "mae": 260.15620179608027,
+      "mse": 167076.84990440586,
+      "rmse": 408.75035156487127,
+      "r2": 0.7625057374494216
+    },
+    "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_05\\xgboost_v5.json",
+    "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6"
+  },
+  {
+    "trial": "trial_04",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "max_bin": 256,
+      "max_depth": 4,
+      "min_child_weight": 10,
+      "n_estimators": 2400,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "best_round": 2258,
+    "validation": {
+      "mae": 260.7518640600046,
+      "mse": 168150.28331313876,
+      "rmse": 410.0613165285635,
+      "r2": 0.7609798870641047
+    },
+    "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_04\\xgboost_v5.json",
+    "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6"
+  },
+  {
+    "trial": "trial_02",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.03,
+      "max_bin": 256,
+      "max_depth": 5,
+      "min_child_weight": 10,
+      "n_estimators": 2400,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "best_round": 2144,
+    "validation": {
+      "mae": 260.0160502490072,
+      "mse": 168150.75062265302,
+      "rmse": 410.0618863326035,
+      "r2": 0.7609792227989565
+    },
+    "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_02\\xgboost_v5.json",
+    "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6"
+  },
+  {
+    "trial": "trial_01",
+    "parameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.03,
+      "max_bin": 256,
+      "max_depth": 4,
+      "min_child_weight": 10,
+      "n_estimators": 2400,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "best_round": 2393,
+    "validation": {
+      "mae": 260.5403958991288,
+      "mse": 169258.4978914116,
+      "rmse": 411.41037649944076,
+      "r2": 0.7594045963869984
+    },
+    "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6\\trial_01\\xgboost_v5.json",
+    "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\run_20261222T161441_8ef377d6"
+  }
+]

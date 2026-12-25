@@ -1,0 +1,6 @@
+{
+  "train_percent": 6.0,
+  "selection_metric": "validation MAE",
+  "feature_manifest": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7\\feature_manifest.json",
+  "test_evaluated": false
+}

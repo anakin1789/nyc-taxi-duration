@@ -1,0 +1,80 @@
+[
+  {
+    "baseline_weight": 0.1,
+    "mae_weight": 0.9,
+    "rows": 77452,
+    "mae": 252.8014744709206,
+    "mse": 172950.51641612966,
+    "rmse": 415.87319752074626,
+    "r2": 0.7541565131405602,
+    "bias_prediction_minus_actual": -30.92405218973398,
+    "within_60_seconds": 0.19657336156587304,
+    "within_300_seconds": 0.7403940505087022,
+    "negative_prediction_rate": 0.0
+  },
+  {
+    "baseline_weight": 0.25,
+    "mae_weight": 0.75,
+    "rows": 77452,
+    "mae": 252.80468319903375,
+    "mse": 170294.91044787658,
+    "rmse": 412.6680390433412,
+    "r2": 0.7579313699290142,
+    "bias_prediction_minus_actual": -20.581292892175906,
+    "within_60_seconds": 0.19431389763982854,
+    "within_300_seconds": 0.7378376284666632,
+    "negative_prediction_rate": 0.0
+  },
+  {
+    "baseline_weight": 0.0,
+    "mae_weight": 1.0,
+    "rows": 77452,
+    "mae": 253.04677679562982,
+    "mse": 175078.39234317935,
+    "rmse": 418.4236995476945,
+    "r2": 0.7511318072978121,
+    "bias_prediction_minus_actual": -37.81922505477277,
+    "within_60_seconds": 0.19810979703558332,
+    "within_300_seconds": 0.7408975881836493,
+    "negative_prediction_rate": 0.0
+  },
+  {
+    "baseline_weight": 0.5,
+    "mae_weight": 0.5,
+    "rows": 77452,
+    "mae": 253.8550634822009,
+    "mse": 167298.78829364653,
+    "rmse": 409.02174550217563,
+    "r2": 0.7621902593079883,
+    "bias_prediction_minus_actual": -3.3433607295790417,
+    "within_60_seconds": 0.19133140525744977,
+    "within_300_seconds": 0.7322341579300728,
+    "negative_prediction_rate": 0.0
+  },
+  {
+    "baseline_weight": 0.75,
+    "mae_weight": 0.25,
+    "rows": 77452,
+    "mae": 256.18362850294017,
+    "mse": 166090.0258804897,
+    "rmse": 407.54144069099243,
+    "r2": 0.7639084754347336,
+    "bias_prediction_minus_actual": 13.894571433017823,
+    "within_60_seconds": 0.18709652429892062,
+    "within_300_seconds": 0.7256623457108919,
+    "negative_prediction_rate": 0.0
+  },
+  {
+    "baseline_weight": 1.0,
+    "mae_weight": 0.0,
+    "rows": 77452,
+    "mae": 259.6944022044437,
+    "mse": 166668.6232084054,
+    "rmse": 408.25068672129066,
+    "r2": 0.7630860183092509,
+    "bias_prediction_minus_actual": 31.13250359561469,
+    "within_60_seconds": 0.18176418943345557,
+    "within_300_seconds": 0.7172700511284409,
+    "negative_prediction_rate": 0.0
+  }
+]

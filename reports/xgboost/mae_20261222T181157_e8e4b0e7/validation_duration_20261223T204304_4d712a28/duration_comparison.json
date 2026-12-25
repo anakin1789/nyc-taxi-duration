@@ -1,0 +1,200 @@
+{
+  "validation_rows": 77452,
+  "models": [
+    {
+      "trial": "baseline_rmse",
+      "parameters": {
+        "objective": "reg:squarederror",
+        "tree_method": "hist",
+        "device": "cuda",
+        "n_estimators": 2400,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "min_child_weight": 10,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "max_bin": 256,
+        "n_jobs": 2,
+        "random_state": 42,
+        "eval_metric": [
+          "mae",
+          "rmse"
+        ]
+      },
+      "early_stopping": {
+        "rounds": 100,
+        "metric": "rmse",
+        "save_best": true
+      },
+      "best_round": 1593,
+      "validation": {
+        "mae": 259.6944022044437,
+        "mse": 166668.62320840568,
+        "rmse": 408.250686721291,
+        "r2": 0.7630860183092505
+      },
+      "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7\\baseline_rmse\\xgboost_v5.json",
+      "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7",
+      "train_rows": 2856399,
+      "validation_rows": 77452,
+      "expanded_dimensions": 570,
+      "xgboost_version": "3.4.1",
+      "test_evaluated": false
+    },
+    {
+      "trial": "absolute_mae",
+      "parameters": {
+        "objective": "reg:absoluteerror",
+        "tree_method": "hist",
+        "device": "cuda",
+        "n_estimators": 2400,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "min_child_weight": 10,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "reg_lambda": 1.0,
+        "max_bin": 256,
+        "n_jobs": 2,
+        "random_state": 42,
+        "eval_metric": [
+          "mae",
+          "rmse"
+        ]
+      },
+      "early_stopping": {
+        "rounds": 100,
+        "metric": "mae",
+        "save_best": true
+      },
+      "best_round": 202,
+      "validation": {
+        "mae": 253.04677679562982,
+        "mse": 175078.39234317964,
+        "rmse": 418.42369954769487,
+        "r2": 0.7511318072978117
+      },
+      "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7\\absolute_mae\\xgboost_v5.json",
+      "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7",
+      "train_rows": 2856399,
+      "validation_rows": 77452,
+      "expanded_dimensions": 570,
+      "xgboost_version": "3.4.1",
+      "test_evaluated": false
+    }
+  ],
+  "results": [
+    {
+      "model": "baseline_rmse",
+      "group": "ALL",
+      "rows": 77452,
+      "mae_s": 259.6944022044437,
+      "median_ae_s": 178.6691131591797,
+      "p90_ae_s": 542.955065917969,
+      "median_ape_pct": 21.153098322689353,
+      "within_120s_pct": 35.42710323813459,
+      "bias_s": 31.13250359561469
+    },
+    {
+      "model": "baseline_rmse",
+      "group": "under_10min",
+      "rows": 24216,
+      "mae_s": 178.56540727883154,
+      "median_ae_s": 145.90489196777344,
+      "p90_ae_s": 367.15509033203125,
+      "median_ape_pct": 37.78878272533663,
+      "within_120s_pct": 41.71209117938553,
+      "bias_s": 154.84035203919223
+    },
+    {
+      "model": "baseline_rmse",
+      "group": "10_to_under_20min",
+      "rows": 29380,
+      "mae_s": 194.1577536222641,
+      "median_ae_s": 154.95877075195312,
+      "p90_ae_s": 406.04521484375,
+      "median_ape_pct": 18.126972530970654,
+      "within_120s_pct": 40.27569775357386,
+      "bias_s": 53.247664022737816
+    },
+    {
+      "model": "baseline_rmse",
+      "group": "20_to_under_40min",
+      "rows": 18756,
+      "mae_s": 323.6005361552532,
+      "median_ae_s": 251.24606323242188,
+      "p90_ae_s": 692.4866027832031,
+      "median_ape_pct": 15.986868766644228,
+      "within_120s_pct": 26.14629985071444,
+      "bias_s": -48.24885805422473
+    },
+    {
+      "model": "baseline_rmse",
+      "group": "40min_plus",
+      "rows": 5100,
+      "mae_s": 787.4322508479099,
+      "median_ae_s": 598.090087890625,
+      "p90_ae_s": 1682.6895751953136,
+      "median_ape_pct": 18.790415930764865,
+      "within_120s_pct": 11.784313725490197,
+      "bias_s": -391.7255066306918
+    },
+    {
+      "model": "absolute_mae",
+      "group": "ALL",
+      "rows": 77452,
+      "mae_s": 253.04677679562982,
+      "median_ae_s": 165.88595581054688,
+      "p90_ae_s": 532.203527832032,
+      "median_ape_pct": 20.217450523017558,
+      "within_120s_pct": 37.964158446521715,
+      "bias_s": -37.81922505477277
+    },
+    {
+      "model": "absolute_mae",
+      "group": "under_10min",
+      "rows": 24216,
+      "mae_s": 149.50388078843952,
+      "median_ae_s": 122.08694458007812,
+      "p90_ae_s": 309.0328674316406,
+      "median_ape_pct": 30.526056337383075,
+      "within_120s_pct": 49.31450280806079,
+      "bias_s": 114.95569703222148
+    },
+    {
+      "model": "absolute_mae",
+      "group": "10_to_under_20min",
+      "rows": 29380,
+      "mae_s": 182.49981575661405,
+      "median_ae_s": 148.52548217773438,
+      "p90_ae_s": 380.2446411132815,
+      "median_ape_pct": 17.47752285534625,
+      "within_120s_pct": 41.56228727025187,
+      "bias_s": -1.9363110074224401
+    },
+    {
+      "model": "absolute_mae",
+      "group": "20_to_under_40min",
+      "rows": 18756,
+      "mae_s": 330.09235616786873,
+      "median_ae_s": 259.57666015625,
+      "p90_ae_s": 710.5037536621094,
+      "median_ape_pct": 16.53948588716826,
+      "within_120s_pct": 25.319897632757517,
+      "bias_s": -137.81648380900273
+    },
+    {
+      "model": "absolute_mae",
+      "group": "40min_plus",
+      "rows": 5100,
+      "mae_s": 867.7521882330202,
+      "median_ae_s": 644.9951782226562,
+      "p90_ae_s": 1852.0526977539064,
+      "median_ape_pct": 20.601236557289525,
+      "within_120s_pct": 9.843137254901961,
+      "bias_s": -602.1896059911392
+    }
+  ],
+  "test_evaluated": false
+}

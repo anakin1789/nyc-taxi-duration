@@ -1,7 +1,17 @@
+# Trip data: far too large for GitHub, rebuilt by the pipeline
+/data/bronze/
+/data/silver/
+/data/gold/
+/data/warmup/
+/data/ml_cache/
+
 # Generated historical references
-data/reference/historical_distance_2025_v4/
-data/reference/historical_distance_monthly_v4/
-data/reference/historical_duration_monthly_v4/
+/data/reference/historical_*/
+
+# Trained experiments (the final model is in app/artifacts)
+/models/
+/reports/**/*.npy
+/reports/**/*.npz
 
 # Python environment
 .venv/
@@ -10,7 +20,11 @@ __pycache__/
 
 # Spark temporary files
 spark-warehouse/
+metastore_db/
 *.log
 
 # Secrets
 .env
+
+# Accidental file from a mistyped git command
+/h origin main

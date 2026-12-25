@@ -1,0 +1,209 @@
+[
+  {
+    "fold": 1,
+    "cutoff": "2025-07-01",
+    "end": "2025-09-01",
+    "train": {
+      "rows": 1415830,
+      "hourly_coverage": 0.8952458981657402,
+      "recent_coverage": 0.7998290755246039,
+      "mismatched_groups": 0
+    },
+    "validation": {
+      "rows": 21613,
+      "hourly_coverage": 0.8648961273307731,
+      "recent_coverage": 0.771526396150465,
+      "mismatched_groups": 0
+    },
+    "expanded_dimensions": {
+      "baseline_v6": 571,
+      "recent": 574,
+      "variability": 574,
+      "both": 577
+    },
+    "scores": {
+      "baseline_v6": {
+        "rows": 21613,
+        "mae": 225.51496751725534,
+        "mse": 126480.00209104337,
+        "rmse": 355.64027062615304,
+        "r2": 0.7956102182010605,
+        "bias_prediction_minus_actual": -17.42418138082811,
+        "within_60_seconds": 0.21066025077499653,
+        "within_300_seconds": 0.7741636977744876,
+        "negative_prediction_rate": 0.0
+      },
+      "recent": {
+        "rows": 21613,
+        "mae": 225.31138306694822,
+        "mse": 126190.38444464782,
+        "rmse": 355.2328594663616,
+        "r2": 0.7960782359633412,
+        "bias_prediction_minus_actual": -17.639573970684012,
+        "within_60_seconds": 0.2129736732522093,
+        "within_300_seconds": 0.7743487715726646,
+        "negative_prediction_rate": 0.0
+      },
+      "both": {
+        "rows": 21613,
+        "mae": 225.25853239248391,
+        "mse": 126238.11847808449,
+        "rmse": 355.30004007610876,
+        "r2": 0.7960010984829712,
+        "bias_prediction_minus_actual": -17.581168386764432,
+        "within_60_seconds": 0.21232591495858974,
+        "within_300_seconds": 0.7742562346735761,
+        "negative_prediction_rate": 0.0
+      },
+      "variability": {
+        "rows": 21613,
+        "mae": 225.39496356447142,
+        "mse": 126356.62080634346,
+        "rmse": 355.466764700082,
+        "r2": 0.7958096005021434,
+        "bias_prediction_minus_actual": -17.356987306974943,
+        "within_60_seconds": 0.21251098875676677,
+        "within_300_seconds": 0.7743025031231203,
+        "negative_prediction_rate": 0.0
+      }
+    }
+  },
+  {
+    "fold": 2,
+    "cutoff": "2025-09-01",
+    "end": "2025-11-01",
+    "train": {
+      "rows": 1851659,
+      "hourly_coverage": 0.8891626373970585,
+      "recent_coverage": 0.7940797954699003,
+      "mismatched_groups": 0
+    },
+    "validation": {
+      "rows": 25300,
+      "hourly_coverage": 0.8920158102766799,
+      "recent_coverage": 0.7895256916996047,
+      "mismatched_groups": 0
+    },
+    "expanded_dimensions": {
+      "baseline_v6": 572,
+      "recent": 575,
+      "variability": 575,
+      "both": 578
+    },
+    "scores": {
+      "baseline_v6": {
+        "rows": 25300,
+        "mae": 267.5744882956041,
+        "mse": 195293.07032412477,
+        "rmse": 441.91975552596057,
+        "r2": 0.7402190772323571,
+        "bias_prediction_minus_actual": -129.81585354831378,
+        "within_60_seconds": 0.19889328063241107,
+        "within_300_seconds": 0.7212648221343874,
+        "negative_prediction_rate": 0.0
+      },
+      "recent": {
+        "rows": 25300,
+        "mae": 267.1358101572632,
+        "mse": 194443.57513925605,
+        "rmse": 440.95756614356446,
+        "r2": 0.7413490847776613,
+        "bias_prediction_minus_actual": -128.4263856054012,
+        "within_60_seconds": 0.19818181818181818,
+        "within_300_seconds": 0.7227272727272728,
+        "negative_prediction_rate": 0.0
+      },
+      "both": {
+        "rows": 25300,
+        "mae": 267.04844806897313,
+        "mse": 194189.90763333612,
+        "rmse": 440.6698397137432,
+        "r2": 0.7416865159965708,
+        "bias_prediction_minus_actual": -128.1110545524024,
+        "within_60_seconds": 0.19901185770750987,
+        "within_300_seconds": 0.7221739130434782,
+        "negative_prediction_rate": 0.0
+      },
+      "variability": {
+        "rows": 25300,
+        "mae": 267.4536981641445,
+        "mse": 194950.4921869228,
+        "rmse": 441.53198319818557,
+        "r2": 0.7406747783202383,
+        "bias_prediction_minus_actual": -129.70742668362945,
+        "within_60_seconds": 0.19881422924901185,
+        "within_300_seconds": 0.7223320158102767,
+        "negative_prediction_rate": 0.0
+      }
+    }
+  },
+  {
+    "fold": 3,
+    "cutoff": "2025-11-01",
+    "end": "2026-01-01",
+    "train": {
+      "rows": 2358463,
+      "hourly_coverage": 0.889576389368839,
+      "recent_coverage": 0.7927005850844384,
+      "mismatched_groups": 0
+    },
+    "validation": {
+      "rows": 24647,
+      "hourly_coverage": 0.8869639307015053,
+      "recent_coverage": 0.7804600965634763,
+      "mismatched_groups": 0
+    },
+    "expanded_dimensions": {
+      "baseline_v6": 572,
+      "recent": 575,
+      "variability": 575,
+      "both": 578
+    },
+    "scores": {
+      "baseline_v6": {
+        "rows": 24647,
+        "mae": 272.17479186360436,
+        "mse": 201433.71653408196,
+        "rmse": 448.8136768572031,
+        "r2": 0.7424579478984055,
+        "bias_prediction_minus_actual": -108.63985746935202,
+        "within_60_seconds": 0.2016878321905303,
+        "within_300_seconds": 0.7189110236539944,
+        "negative_prediction_rate": 0.0
+      },
+      "recent": {
+        "rows": 24647,
+        "mae": 272.811731964172,
+        "mse": 202537.5222303099,
+        "rmse": 450.0416894358898,
+        "r2": 0.7410466827486614,
+        "bias_prediction_minus_actual": -112.05921669020277,
+        "within_60_seconds": 0.20087637440662148,
+        "within_300_seconds": 0.7194384712135351,
+        "negative_prediction_rate": 0.0
+      },
+      "both": {
+        "rows": 24647,
+        "mae": 272.7786740648068,
+        "mse": 202337.401358359,
+        "rmse": 449.819298561499,
+        "r2": 0.7413025462700092,
+        "bias_prediction_minus_actual": -111.5610259998622,
+        "within_60_seconds": 0.20079522862823063,
+        "within_300_seconds": 0.7188704507647989,
+        "negative_prediction_rate": 0.0
+      },
+      "variability": {
+        "rows": 24647,
+        "mae": 272.15797648861496,
+        "mse": 201344.91265352667,
+        "rmse": 448.71473416138974,
+        "r2": 0.7425714876474917,
+        "bias_prediction_minus_actual": -109.04881969295118,
+        "within_60_seconds": 0.2010792388525987,
+        "within_300_seconds": 0.7196007627703169,
+        "negative_prediction_rate": 0.0
+      }
+    }
+  }
+]

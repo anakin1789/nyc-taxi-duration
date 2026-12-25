@@ -1,0 +1,11 @@
+# Full training environment (Python 3.14, Java 17)
+-r requirements.txt
+pyspark==4.3.0
+pandas==2.3.3
+pyarrow==26.0.1
+xgboost==3.4.1
+catboost==1.2.10
+scikit-learn==1.9.1
+geopandas==1.2.0
+shapely==2.2.0
+matplotlib==3.11.2

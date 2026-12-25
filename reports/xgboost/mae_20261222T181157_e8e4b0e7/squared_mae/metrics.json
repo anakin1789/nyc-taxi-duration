@@ -1,0 +1,41 @@
+{
+  "trial": "squared_mae",
+  "parameters": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "device": "cuda",
+    "n_estimators": 2400,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "min_child_weight": 10,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "n_jobs": 2,
+    "random_state": 42,
+    "eval_metric": [
+      "mae",
+      "rmse"
+    ]
+  },
+  "early_stopping": {
+    "rounds": 100,
+    "metric": "mae",
+    "save_best": true
+  },
+  "best_round": 75,
+  "validation": {
+    "mae": 257.97095704124234,
+    "mse": 171753.89103020058,
+    "rmse": 414.43201014183325,
+    "r2": 0.755857476881157
+  },
+  "model_path": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7\\squared_mae\\xgboost_v5.json",
+  "preprocessing_directory": "C:\\Users\\User\\Desktop\\nyc-taxi-duration\\models\\xgboost\\mae_20261222T181157_e8e4b0e7",
+  "train_rows": 2856399,
+  "validation_rows": 77452,
+  "expanded_dimensions": 570,
+  "xgboost_version": "3.4.1",
+  "test_evaluated": false
+}

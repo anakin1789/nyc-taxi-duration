@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.npz binary
+*.zip binary
+*.shp binary
+*.dbf binary
+*.shx binary
