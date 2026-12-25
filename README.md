@@ -27,9 +27,17 @@ python -m uvicorn app.main:app
 
 Open <http://127.0.0.1:8000>. The API documentation is at `/docs`.
 
+It answers two questions: how long a trip will take, and when to leave to arrive
+on time. On 60,000 random trips of the final test, the "8 in 10" range contained
+the real duration 80.2% of the time, and the suggested safety margin would have
+been enough for 91.8% of trips.
+
 ```json
 POST /api/predict
 {"pickup_zone": 132, "dropoff_zone": 161, "pickup_time": "2026-09-15T08:30:00"}
+
+POST /api/leave-by
+{"pickup_zone": 161, "dropoff_zone": 132, "arrive_time": "2026-09-15T17:00:00"}
 ```
 
 ## Results
@@ -126,4 +134,5 @@ all experiments share the same helper modules.
 - The model runs 56 s short on average. On January–July data, 2026 trips were
   4–11% slower than in the same months of 2025, which a model trained on 2025
   cannot see.
-- The app accepts dates in 2026 only.
+- The app accepts dates from 2022 to 2030, but only January–September 2026 was
+  tested. For other dates it assumes traffic like in 2025, and says so.

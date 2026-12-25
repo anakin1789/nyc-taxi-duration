@@ -22,6 +22,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-of
 .stop.active input{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-left:30px}
 button{font:inherit;color:inherit;cursor:pointer}
+.mode{display:grid;grid-template-columns:1fr 1fr;margin-left:30px;border:1px solid #8b969c;border-radius:4px;padding:0;min-width:0}
+.mode label{margin:0;color:var(--ink);font-size:15px;text-align:center;padding:10px 6px;cursor:pointer;border-radius:3px}
+.mode input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}
+.mode label:has(:checked){background:var(--ink);color:#fff}
+.mode label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.note{margin:0;font-size:14px;border-left:3px solid var(--taxi);padding:2px 0 2px 12px;color:var(--soft)}
 .swap{justify-self:start;margin-left:30px;background:none;border:0;padding:4px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 .meter{background:var(--taxi);border-radius:6px;padding:16px 18px 18px;min-height:152px}
 .meter p{margin:0}
@@ -68,13 +74,18 @@ svg.drag{cursor:grabbing}
     <div class="stop from"><span class="dot" aria-hidden="true"></span><div><label for="from">Pickup zone</label><input id="from" list="zones" placeholder="Search a zone or click the map"></div></div>
     <div class="stop to"><span class="dot" aria-hidden="true"></span><div><label for="to">Drop-off zone</label><input id="to" list="zones" placeholder="Search a zone or click the map"></div></div>
     <button type="button" class="swap" id="swap">Swap pickup and drop-off</button>
+    <fieldset class="mode" aria-label="Plan by">
+      <label><input type="radio" name="mode" value="leave" checked>Leave at</label>
+      <label><input type="radio" name="mode" value="arrive">Arrive by</label>
+    </fieldset>
     <div class="row">
-      <div><label for="date">Date</label><input id="date" type="date" min="2026-01-01" max="2026-12-31"></div>
+      <div><label for="date">Date</label><input id="date" type="date" min="2022-01-01" max="2030-12-31"></div>
       <div><label for="clock">New York time</label><input id="clock" type="time"></div>
     </div>
     <datalist id="zones"></datalist>
   </form>
   <section id="meter" class="meter empty" aria-live="polite"><p>Choose a pickup and a drop-off zone to get an estimate.</p></section>
+  <p class="note" id="note" hidden></p>
   <section id="details" hidden>
     <dl id="facts"></dl>
   </section>
@@ -97,13 +108,18 @@ svg.drag{cursor:grabbing}
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const trip={from:null,to:null};let active='from',zones=new Map,byName=new Map,shapes,view,full,timer,serial=0,last;
 
+const NOTES={
+  later:'This date is after the period we tested (January to September 2026). The estimate assumes traffic like in 2025.',
+  earlier:'This date is before our data starts. The estimate assumes traffic like in 2025, not the traffic of that year.',
+  training:'The model learned from trips of 2025, so this is not a real test of its accuracy.'};
+const mode=()=>document.querySelector('[name=mode]:checked').value;
 const minutes=s=>{const m=Math.round(s/60);return m<60?`${m} min`:`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`};
 const big=s=>{const m=Math.round(s/60);return m<60?`${m}<small>min</small>`:`${Math.floor(m/60)}<small>h</small>${String(m%60).padStart(2,'0')}<small>min</small>`};
 const label=id=>zones.get(id).label;
 
 function now(){
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date).map(x=>[x.type,x.value]));
-  $('date').value=p.year==='2026'?`${p.year}-${p.month}-${p.day}`:'2026-09-15';
+  $('date').value=`${p.year}-${p.month}-${p.day}`;
   $('clock').value=`${p.hour}:${p.minute}`;
 }
 function setActive(k){active=k;document.querySelectorAll('.stop').forEach(e=>e.classList.toggle('active',e.classList.contains(k)));
@@ -117,13 +133,14 @@ function paint(){
     line.setAttribute('d',`M${a} ${b}Q${(a+c)/2-(d-b)*.15} ${(b+d)/2+(c-a)*.15} ${c} ${d}`)}
 }
 function ask(){clearTimeout(timer);timer=setTimeout(send,120)}
-function message(text,bad){const m=$('meter');m.className='meter empty'+(bad?' bad':'');m.innerHTML='<p></p>';m.firstChild.textContent=text;$('details').hidden=$('day').hidden=true}
+function message(text,bad){const m=$('meter');m.className='meter empty'+(bad?' bad':'');m.innerHTML='<p></p>';m.firstChild.textContent=text;$('details').hidden=$('day').hidden=$('note').hidden=true}
 async function send(){
   if(!trip.from||!trip.to)return message('Choose a pickup and a drop-off zone to get an estimate.');
-  if(!$('date').value||!$('clock').value||!$('date').validity.valid)return message('Choose a time and a date in 2026.',true);
+  if(!$('date').value||!$('clock').value||!$('date').validity.valid)return message('Choose a time and a date from 2022 to 2030.',true);
   const mine=++serial;$('meter').classList.add('busy');
   try{
-    const r=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pickup_zone:trip.from,dropoff_zone:trip.to,pickup_time:`${$('date').value}T${$('clock').value.slice(0,5)}:00`})});
+    const arrive=mode()==='arrive',when=`${$('date').value}T${$('clock').value.slice(0,5)}:00`;
+    const r=await fetch(arrive?'/api/leave-by':'/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pickup_zone:trip.from,dropoff_zone:trip.to,[arrive?'arrive_time':'pickup_time']:when})});
     const d=await r.json();if(mine!==serial)return;
     if(!r.ok)return message(typeof d.detail==='string'?d.detail:'This trip could not be estimated. Check the date and time.',true);
     show(d);
@@ -133,13 +150,19 @@ function show(d){
   last=d;const m=$('meter');m.className='meter';
   m.innerHTML=`<p>Estimated trip</p><p class="time">${big(d.seconds)}</p><p>8 in 10 similar trips take ${minutes(d.low_seconds)} to ${minutes(d.high_seconds)}</p>`;
   const facts=[];
+  if(d.leave_at){
+    const before=d.leave_at.slice(0,10)!==$('date').value;
+    m.innerHTML=`<p>Leave by${before?' (the day before)':''}</p><p class="time">${d.leave_at.slice(11,16)}</p><p>9 in 10 similar trips would arrive on time</p>`;
+    facts.push(['Estimated trip',minutes(d.seconds)],['Safety margin',minutes(d.margin_seconds)]);
+  }
+  $('note').textContent=NOTES[d.period]||'';$('note').hidden=!NOTES[d.period];
   facts.push([d.usual_basis==='four_hours'?'Usual time at this part of the day':'Usual time at this hour',d.usual_seconds?minutes(d.usual_seconds):'Too few past trips']);
   facts.push([d.distance_is_driven?'Distance taxis usually drive':'Straight-line distance',`${d.distance_km.toFixed(1)} km`]);
   const s=d.season_percent;facts.push(['City traffic at this time of year',Math.abs(s)<.5?'Average':`${Math.abs(s).toFixed(0)}% ${s>0?'slower':'faster'} than average`]);
   $('facts').innerHTML=facts.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('details').hidden=false;
   const h=+$('clock').value.slice(0,2),top=Math.max(...d.by_hour);
   $('hours').innerHTML=d.by_hour.map((s,i)=>`<button type="button" data-h="${i}" aria-pressed="${i===h}" aria-label="${i}:00, ${minutes(s)}"><i style="height:${100*s/top}%"></i></button>`).join('');
-  hint();$('day').hidden=false;
+  hint();$('day').hidden=!!d.leave_at;
 }
 function hint(i){
   const b=last.by_hour;
@@ -158,6 +181,7 @@ for(const k of['from','to']){
   $(k).addEventListener('change',()=>{const id=byName.get($(k).value.trim().toLowerCase());if(!id&&$(k).value){message(`No zone is called “${$(k).value}”. Pick one from the list.`,true);trip[k]=null;paint()}else if(!$(k).value)choose(k,null)});
 }
 $('date').addEventListener('change',ask);$('clock').addEventListener('change',ask);
+document.querySelectorAll('[name=mode]').forEach(e=>e.addEventListener('change',ask));
 $('swap').addEventListener('click',()=>{[trip.from,trip.to]=[trip.to,trip.from];for(const k of['from','to'])$(k).value=trip[k]?label(trip[k]):'';paint();ask()});
 $('form').addEventListener('submit',e=>{e.preventDefault();ask()});
 

@@ -5,13 +5,14 @@ Route history is frozen at 1 January 2026, exactly as in the evaluation.
 """
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 
 ARTIFACTS = Path(__file__).parent / "artifacts"
-YEAR = 2026
+FIRST_YEAR, LAST_YEAR = 2022, 2030
+TESTED = (datetime(2026, 1, 1), datetime(2026, 10, 1))
 FEATURES = [
     "pickup_hour_precise", "is_rush_hour", "hour_sin_precise",
     "hour_cos_precise", "is_cross_borough", "is_airport_pickup",
@@ -26,6 +27,24 @@ FEATURES = [
     "pickup_day_of_week", "PULocationID", "DOLocationID", "pickup_borough",
     "dropoff_borough", "seasonal_traffic_ratio", "seasonal_adjusted_duration",
 ]
+
+
+def season_day(when):
+    """Row of the seasonal table: the same calendar day in 2026.
+
+    The city's yearly rhythm is assumed to repeat in other years.
+    """
+    day = min(when.day, 28) if when.month == 2 else when.day
+    return datetime(2026, when.month, day).timetuple().tm_yday - 1
+
+
+def period(when):
+    """How far a date is from what the model was trained and tested on."""
+    if TESTED[0] <= when < TESTED[1]:
+        return "tested"
+    if when.year == 2025:
+        return "training"
+    return "later" if when >= TESTED[1] else "earlier"
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
@@ -52,8 +71,10 @@ class FeatureBuilder:
         return codes.get(str(value), len(codes))
 
     def row(self, pickup, dropoff, when):
-        if when.year != YEAR:
-            raise ValueError(f"Choose a date in {YEAR}.")
+        if not FIRST_YEAR <= when.year <= LAST_YEAR:
+            raise ValueError(
+                f"Choose a date from {FIRST_YEAR} to {LAST_YEAR}."
+            )
         if pickup not in self.zones or dropoff not in self.zones:
             raise ValueError("Unknown taxi zone.")
         start, end, table = self.zones[pickup], self.zones[dropoff], self.tables
@@ -78,8 +99,9 @@ class FeatureBuilder:
         ]
         has_traffic = not np.isnan(traffic[2])
         traffic = np.where(np.isnan(traffic), 1.0, traffic)
-        day = when.timetuple().tm_yday - 1
-        ratio = np.float32(table["seasonal"][day, when.hour // 4])
+        ratio = np.float32(
+            table["seasonal"][season_day(when), when.hour // 4]
+        )
 
         fallback = 0.0 if np.isnan(past_4h) else float(past_4h)
         usual = fallback if np.isnan(past_1h) else float(past_1h)
@@ -142,7 +164,8 @@ class Predictor:
 
     def seconds(self, rows):
         X = np.vstack(rows)
-        return np.mean([m.predict(X) for m in self.models], axis=0)
+        predicted = np.mean([m.predict(X) for m in self.models], axis=0)
+        return np.maximum(predicted, 60.0)
 
     def likely_range(self, seconds):
         """Where 8 in 10 comparable validation trips really ended up."""
@@ -156,7 +179,7 @@ class Predictor:
                 pickup, dropoff, when.replace(hour=h, minute=0, second=0)
             ) for h in range(24)
         ]
-        estimates = np.maximum(self.seconds(rows), 60.0)
+        estimates = self.seconds(rows)
         estimate = float(estimates[0])
         low, high = self.likely_range(estimate)
         f = dict(zip(FEATURES, map(float, rows[0])))
@@ -176,4 +199,24 @@ class Predictor:
             "season_percent":
                 round(100 * (f["seasonal_traffic_ratio"] - 1), 1),
             "by_hour": [round(float(s)) for s in estimates[1:]],
+            "period": period(when),
         }
+
+    def leave_by(self, pickup, dropoff, arrive: datetime, step=5):
+        """Latest departure that would be on time for 9 in 10 similar trips."""
+        times = [
+            arrive - timedelta(minutes=step * k) for k in range(1, 73)
+        ]
+        estimates = self.seconds(
+            [self.builder.row(pickup, dropoff, t) for t in times]
+        )
+        for when, estimate in zip(times, estimates):
+            high = self.likely_range(float(estimate))[1]
+            if when + timedelta(seconds=high) <= arrive:
+                trip = self.predict(pickup, dropoff, when)
+                trip["leave_at"] = when.isoformat()
+                trip["margin_seconds"] = round(
+                    (arrive - when).total_seconds() - trip["seconds"]
+                )
+                return trip
+        raise ValueError("This trip is too long to plan.")

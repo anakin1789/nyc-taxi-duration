@@ -29,6 +29,14 @@ class Trip(BaseModel):
     )
 
 
+class Arrival(BaseModel):
+    pickup_zone: int = Field(examples=[161], description="Taxi zone ID")
+    dropoff_zone: int = Field(examples=[132], description="Taxi zone ID")
+    arrive_time: datetime = Field(
+        examples=["2026-09-15T17:00:00"], description="New York local time"
+    )
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "model": predictor.meta["model"]}
@@ -53,6 +61,18 @@ def predict(trip: Trip):
         return predictor.predict(
             trip.pickup_zone, trip.dropoff_zone,
             trip.pickup_time.replace(tzinfo=None),
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+
+
+@app.post("/api/leave-by")
+def leave_by(trip: Arrival):
+    """When to leave to arrive on time in 9 out of 10 similar trips."""
+    try:
+        return predictor.leave_by(
+            trip.pickup_zone, trip.dropoff_zone,
+            trip.arrive_time.replace(tzinfo=None),
         )
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error))
