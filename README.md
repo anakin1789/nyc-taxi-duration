@@ -8,6 +8,12 @@ the drop-off zone and the departure time.
 - **Five approaches** compared on the same trips and features
 - **FastAPI app** with an interactive map
 
+## About this research
+
+This research project was carried out at **TICLab**, the Information and
+Communication Technologies research laboratory of the **International University
+of Rabat (UIR)**, Morocco, under the supervision of **Dr. Youness Moukafih**.
+
 ## Try the app
 
 No taxi data and no Spark needed: the trained model is in `app/artifacts/`.
